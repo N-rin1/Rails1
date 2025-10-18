@@ -1,0 +1,25 @@
+<div class="wrap">
+  <p><%= link_to "←一覧に戻る", schedules_path ,class: 'link' %></p>
+  <div class="flex">
+    <h2><%= @schedule.title %></h2>
+    <p class="btn"><%= link_to "編集" ,edit_schedule_path(@schedule) ,class: 'link' %></p>
+  </div>
+  <table>
+    <tr>
+      <th>開始日</th>
+      <td><%= @schedule.start_date.strftime("%Y/%m/%d") %></td>
+    </tr>
+    <tr>
+      <th>終了日</th>
+      <td><%= @schedule.end_date.strftime("%Y/%m/%d") %></td>
+    </tr>
+    <tr>
+      <th>終日</th>
+      <td><% if @schedule.all_day %>○<% end %></td>
+    </tr>
+    <tr>
+      <th>スケジュールメモ</th>
+      <td><%= @schedule.memo %></td>
+    </tr>
+  </table>
+</div>

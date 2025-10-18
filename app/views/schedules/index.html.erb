@@ -1,0 +1,37 @@
+<div class="wrap">
+  <div class="flex">
+    <h2>予定一覧</h2>
+    <p class="btn"><%= link_to "新規登録" ,new_schedule_path ,class: 'link' %></p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>           
+          <th>タイトル</th>           
+          <th>開始日</th>           
+          <th>終了日</th>           
+          <th>終日</th>           
+          <th>更新日時</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @schedule.each do |schedule| %>
+          <tr>
+            <td><%= schedule.id %></td>
+            <td><%= schedule.title %></td>
+            <td><%= schedule.start_date.strftime("%Y/%m/%d") %></td>
+            <td><%= schedule.end_date.strftime("%Y/%m/%d") %></td>
+            <td><% if schedule.all_day %>○<% end %></td>
+            <td><%= schedule.updated_at.to_fs(:datetime_jp) %></td>
+            <td><%= link_to"詳細" ,schedule ,class: 'link' %></td>
+            <td><%= link_to"編集" ,[:edit,schedule] ,class: 'link' %></td>
+            <td><%= link_to"削除" ,schedule ,data: {turbo_method: :delete,turbo_confirm:"予定を削除しますか？"} ,class: 'link' %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <div class="flex">
+    <p>予定合計：<%= @schedule_count %>件</p>
+    <p>本日の日付：<%= @today %></p>
+  </div>
+</div>
